@@ -4,7 +4,7 @@ Jaspr comes with a cli tool to create, serve and build your web app.
 - `jaspr serve` will serve the web-app in the current directory, including hot-reloading
 - `jaspr build` will build the web-app containing the static web assets (compiled js, html, ...) and the server executable
 
-## 🛫 Getting Started
+# 🛫 Getting Started
 
 To get started simply activate the `jasper` command line tool and run `jaspr create`:
 
