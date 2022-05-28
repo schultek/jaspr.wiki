@@ -1,16 +1,16 @@
-## 📖 Welcome to the Wiki 
+# 📖 Welcome to the Wiki 
 
 ![Banner](https://github.com/schultek/jaspr/raw/main/assets/jaspr_banner.png)
 
 For now, this will be the main documentation for **jaspr** and all core packages.
 
-## 🐶 What is **jaspr**?
+# 🐶 What is **jaspr**?
 
 **Jaspr** is an experimental web framework written in Dart. Jaspr was made with the premise to make a web-framework that looks and feels just like Flutter, but renders normal html/css like Vue or React. It is targeted mainly at Flutter developers that want to build websites but don't want to use Flutter Web (for various reasons). Since it uses Dart, it is also strong in terms of type-safety and null-safety compared to JS.
 
 > It is also the name of my puppy ❤️
 
-## ⚡️ Core Features
+# ⚡️ Core Features
 
 - Familiar component model similar to Flutter widgets
 - Easy Server Side Rendering
@@ -18,7 +18,7 @@ For now, this will be the main documentation for **jaspr** and all core packages
 - Fast incremental DOM updates
 - Well tested (~70% test coverage)
 
-## 🚀 Demo and Playground
+# 🚀 Demo and Playground
 
 Inspired by DartPad, **jaspr** has it's own online editor and playground, called **JasprPad**.
 
@@ -30,7 +30,7 @@ JasprPad is also built with **jaspr** itself, so you can check out its source co
 
 ![JasprPad Screenshot](https://user-images.githubusercontent.com/13920539/170837732-9e09d5f3-e79e-4ddd-b118-72e49456a7cd.png)
 
-## 📦 Core Packages
+# 📦 Core Packages
 
 Jaspr is split up in a few core packages, which are:
 
