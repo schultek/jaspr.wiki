@@ -1,4 +1,4 @@
-# 🧭 Routing
+# 🧭 Router
 
 For a simple `Router` component, use the `jaspr_router` package.
 
