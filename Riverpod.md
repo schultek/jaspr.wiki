@@ -2,12 +2,12 @@
 
 > 🚧 WIP 🚧
 
-## TLDR: Differences to flutter_riverpod
+**TLDR: Differences to flutter_riverpod**
 
-- No Consumer, just use `context.read` / `context.watch`
+- No ConsumerComponent, just use `context.read` / `context.watch`
 - Additional `.onSync()` and `.onPreload()` available on a providers `ref`.
 
-## Why context extensions instead of Consumer
+**Why context extensions instead of ConsumerComponent?**
 
 `context.watch` is not feasible in `flutter_riverpod` as explained here:
 [github.com/rrousselGit/riverpod/issues/134](https://github.com/rrousselGit/riverpod/issues/134)
