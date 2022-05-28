@@ -1,6 +1,6 @@
-![Banner](https://github.com/schultek/jaspr/raw/main/assets/jaspr_banner.png)
+## 📖 Welcome to the Wiki 
 
-# 📖 Welcome to the Wiki 
+![Banner](https://github.com/schultek/jaspr/raw/main/assets/jaspr_banner.png)
 
 For now, this will be the main documentation for **jaspr** and all core packages.
 
