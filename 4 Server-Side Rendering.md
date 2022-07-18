@@ -15,9 +15,9 @@ entrypoints to e.g. configure some platform specific state or services.
    - default to `lib/main.dart` if the file exists or
    - default to `web/main.dart`
     
-# 📮 Preloading Data
+# 💽 Loading Data on the Server
 
-When using server side rendering, you want the ability to preload data before rendering the html.
+When using server side rendering, you want the ability to load some data data before rendering the html.
 With `jaspr` this is build into the package and easy to do.
 
 Start by using the `PreloadStateMixin` on a `StatefulComponent`s `State` class and implement the `Future<T> preloadState()` method.
@@ -37,9 +37,9 @@ This method will only be executed on the server and will be called before `initS
 
 > While it is only executed on the server it still will be compiled for the client, since Dart does not have
 > selective compilation. So you have to make sure it will compile on the client, e.g. by using service locators
-> and providing mock services on the client.
+> and providing mock services on the client. (TODO: More explanation and How To)
 
-# ♻️ Syncing State
+# ♻️ Syncing Data to the Client
 
 Alongside with preloading some data on the server, you often want to also sync the data with the client.
 You can simply add the `SyncStateMixin` which will automatically sync state from the server with the client.
