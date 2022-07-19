@@ -13,7 +13,7 @@ entrypoints to e.g. configure some platform specific state or services.
 2. The entrypoint on the server will:
    - be the file specified using the `-i (--input)` option when running `jaspr serve` or `jaspr build` or
    - default to `lib/main.dart` if the file exists or
-   - default to `web/main.dart`
+   - fallback to `web/main.dart`
     
 # 💽 Loading Data on the Server
 
@@ -101,3 +101,58 @@ class MyStateModelCodec extends Codec<MyStateModel, Map<String, dynamic>> {
   
 }
 ```
+
+# 🔀 Integrate with other backend framework
+
+When you use `runApp(App())` on the server-side, jaspr spins up its own http server to serve all
+incoming requests. However depending on your app, you may want to add your own request handling and 
+server setup, e.g. if you want to add an api to your application.
+
+Jaspr provides two ways to control the server setup:
+
+1. Extend the default request handling by adding middleware to `ServerApp`.
+  
+  On the server, the `runApp()` function will actually return an instance of `ServerApp` where you can
+  extend the server and request handling of your application.
+  To make this available, change your jaspr import to `import 'package:jaspr/jaspr_server.dart';`. Then
+  chain some calls after the `runApp()` function, e.g. `runApp(App()).addMiddleware(someShelfMiddleware)`.
+  Jaspr uses `package:shelf` for this to be compatible with most common dart backends. You can also:
+
+  - add a listener using `.setListener((server) { ... })`. 
+    This will run the callback when the http server first started listening for requests, and then 
+    each time the app is reloaded through auto-reload.
+    
+  - add a builder using `.setBuilder((handler) => myHttpServerImpl(handler))`. 
+    A builder has to return a `HttpServer`, which will completely replace the default server created 
+    by jaspr.
+    
+  - check out [the server_handling example](https://github.com/schultek/jaspr/tree/main/experiments/server_handling) to see this in action.
+    
+2. Add jaspr to any existing backend implementation / framework as a **shelf handler**.
+   
+  Instead of letting jaspr run your app and manage your http server, you can also use your favourite
+  backend package or framework, and simply add jaspr as a request handler to your implementation.
+  
+  To do this, remove the `runApp()` call and setup your backend as you normally would. When defining your
+  route handlers, create a handler for jaspr by using `serveApp` like this:
+  ```dart
+  var handler = serveApp((request, render) {
+    // Optionally do something with `request`
+    print("Request uri is ${request.requestedUri}");
+    // Return a server-rendered response by calling `render()` with your root component
+    return render(App());
+  });
+
+  // provide `handler` to your app, e.g.
+  await shelf_io.serve(handler, InternetAddress.anyIPv4, 8080);
+  ```
+
+  Check out [the shelf_handler example](https://github.com/schultek/jaspr/tree/main/experiments/shelf_handler) to see this in action.
+  
+  **Be aware** that using the `serveApp` handler does not work with auto-reload. When building a simple
+  shelf backend, it is better to use `runApp()` with a custom `.setBuilder()` to keep this functionality.
+  
+  **Make sure** that you set the base path of your app when mounting the `serveApp` handler to 
+  any other route prefix than `/`, otherwise your static resources like `styles.css` or `main.dart.js` 
+  can't be loaded correctly. Add the `<base href="/<route_prefix>/">` tag to the `head` of your 
+  `index.html`, as demonstrated in the example.
