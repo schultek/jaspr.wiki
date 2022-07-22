@@ -179,11 +179,22 @@ aware that an island component can not contain another island component somewher
 You can always only have one island component per subtree.
 
 Additionally a `islands.g.dart` file will be generated inside your `lib/` folder.
-Lastly change your `web/main.dart` file to the following and you are good to go.
+Lastly change your `lib/main.dart` and `web/main.dart` files to the following and you are good to go.
 
 ```dart
-// web/main.dart
+// lib/main.dart
+import 'package:jaspr/islands.dart';
+import 'package:jaspr/jaspr.dart';
 
+void main() {
+  runApp(
+    IslandsApp( // wrap your root component with [IslandsApp]
+      child: App(),
+    ),
+  );
+}
+
+// web/main.dart
 import 'package:my_app/islands.g.dart';
 
 void main() {
@@ -191,7 +202,8 @@ void main() {
 }
 ```
 
-This will dynamically load and instantiate your island components in the browser.
+This will register your island components on the server and dynamically load and instantiate your 
+island components in the browser.
 
 Check out [the islands example](https://github.com/schultek/jaspr/tree/main/experiments/islands) to see
 the complete source code.
