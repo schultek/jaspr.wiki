@@ -1,6 +1,7 @@
 Jaspr comes with a cli tool to create, serve and build your web app.
 
-- `jaspr create my_web_app` will create a new jaspr project inside the `my_web_app` directory
+- `jaspr create -t <template> <project-name>` will create a new jaspr project based on `<template>`inside the `<project-name>` directory
+  - use `jaspr create` to see a list of available templates
 - `jaspr serve` will serve the web-app in the current directory, including hot-reloading
 - `jaspr build` will build the web-app containing the static web assets (compiled js, html, ...) and the server executable
 
@@ -10,10 +11,10 @@ To get started simply activate the `jaspr` command line tool and run `jaspr crea
 
 ```shell
 dart pub global activate jaspr
-jaspr create my_web_app
+jaspr create -t basic my_web_app
 ```
 
-This will setup a new jaspr project inside the `my_web_app` folder.
+This will setup a new jaspr project using the `basic` template inside the `my_web_app` folder.
 Next, run the development server using the following commands:
 
 ```shell
@@ -60,20 +61,19 @@ A typical jaspr project will have the following project structure:
 **Jaspr** is a full-stack web framework, meaning it runs both on the server and the client. However
 depending on what you want to build you can choose how your app should be built and executed using jaspr.
 
-- **Server-side Rendering with client-side hydration (default):**  
+- **Server-side Rendering with client-side hydration:**  
   In the default mode jaspr runs both on the server and client. It renders your html on the server 
   including any dynamic data from an api or database and then hydrates that html on the client in order to
-  make it interactive.
+  make it interactive. This is the default mode for the `basic`, `classic` and `islands` templates.
   
 - **Client-side only:**
   If you want, you can skip the server part of jaspr completely and only use it as a client-side framework.
-  To use it like this, simply delete the `lib/main.dart` file and pass `--no-ssr` to both `jaspr serve` and `jaspr build`.
+  To use it like this, simply use the `client` template when creating a new project.
 
 - **Server-side only:**
   If you are dealing with a fully static website without needing any interactivity through js, you can also
-  use jaspr as a purely server-side rendering framework. To set this up, simply remove the `web/main.dart` 
-  as well as the `<script defer src="main.dart.js"></script>` tag in the `index.html` file. Then you won't have
-  any javascript shipped to the browser.
+  use jaspr as a purely server-side rendering framework. To set this up, use the `server` template when creating
+  a new project. Then you won't have any javascript shipped to the browser.
 
 # 🛠 Building
 
